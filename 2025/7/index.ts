@@ -37,7 +37,6 @@ console.log(p1);
 const numPaths = memo((row:number, col:number): number => {
   if(!allBeams[row]?.[col]) return 0;
   if(row === 0) return 1;
-  const key = `${row},${col}`;
   const ans = numPaths(row - 1, col) +
     (map[row]?.[col - 1] === '^' ? numPaths(row - 1, col - 1) : 0) + 
     (map[row]?.[col + 1] === '^' ? numPaths(row - 1, col + 1) : 0);
