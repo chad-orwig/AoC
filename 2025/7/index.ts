@@ -1,4 +1,5 @@
 import { input } from './input';
+import { memo } from 'lib'
 
 const map = input.split('\n').map((line) => line.split(''));
 
@@ -33,19 +34,15 @@ while(row < map.length) {
 
 console.log(p1);
 
-const memo: Record<string, number> = {};
-
-const numPaths = (row:number, col:number): number => {
+const numPaths = memo((row:number, col:number): number => {
   if(!allBeams[row]?.[col]) return 0;
   if(row === 0) return 1;
   const key = `${row},${col}`;
-  if(memo[key]) return memo[key];
   const ans = numPaths(row - 1, col) +
     (map[row]?.[col - 1] === '^' ? numPaths(row - 1, col - 1) : 0) + 
     (map[row]?.[col + 1] === '^' ? numPaths(row - 1, col + 1) : 0);
-  memo[key] = ans;
   return ans;
-}
+})
 
 const lastRow = allBeams.length - 1;
 
