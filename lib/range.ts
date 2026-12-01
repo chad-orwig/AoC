@@ -1,4 +1,4 @@
-export class Range {
+export class Range implements Iterable<number> {
   min!: number;
   max!: number;
   constructor(min: number, max: number);
@@ -24,7 +24,7 @@ export class Range {
   public get length() {
     return this.max - this.min + 1;
   }
-  private mergable(range: Range) {
+  public mergable(range: Range) {
     return (this.min >= range.min && this.min <= range.max)
       || (this.max >= range.min && this.max <= range.max)
       || (this.min <= range.min && this.max >= range.max)
@@ -38,6 +38,14 @@ export class Range {
     }
     else {
       return false;
+    }
+  }
+  public clone() {
+    return new Range(this.min, this.max);
+  }
+  public *[Symbol.iterator]() {
+    for (let i = this.min; i <= this.max; i++) {
+      yield i;
     }
   }
 }
