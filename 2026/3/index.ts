@@ -37,7 +37,6 @@ coords.forEach((v, c) => {
               count++;
     }
   }
-  
 });
 
 console.log(count);
