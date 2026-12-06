@@ -36,7 +36,7 @@ export const bfs = <S, K>(
   let count = 0;
   while(!queue.isEmpty()) {
     count++;
-    if(count === 100000) {
+    if(count === 10000) {
       console.timeEnd('100k');
       count = 0;
     }
@@ -49,4 +49,5 @@ export const bfs = <S, K>(
       queue.push(step);
     }
   }
+  return visited;
 }

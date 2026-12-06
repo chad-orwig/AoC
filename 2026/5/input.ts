@@ -1,0 +1,1 @@
+export const input=`[*8] [8] [oct] [/2] [*9] [1->9] [0->9] [bksp] [2]`;
